@@ -1,0 +1,5 @@
+Room Navigator 0.1.1
+
+Node: room 102 matches 102A/102B/102C, not references in other room descriptions or room 2102. Existing floor, fallback, text search, sorting and toolbar tests reran.
+Chrome (isolated profile, fictional ArcGIS): validated both the numeric search regression and pointer drags from all four corners. The opposite corner stayed anchored for each drag. Existing floor switch, zoom independence, jump, partial fallback and close tests reran.
+Live URI portal was not opened during this patch. No GIS data or working Mapping Assistant files were edited.

@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Room Navigator fictional demo</title>
+<style>body{margin:32px 32px 32px 400px;font:16px system-ui;color:#182533} main{max-width:530px} #position{border:1px solid #afbbcd;padding:18px;background:#f3f7fc} button{font:inherit}</style>
+<main><h1>Room Navigator demo</h1><p>This page simulates a fictional map. It makes no requests to ArcGIS and contains no real floor plans.</p>
+<label>Floor <select id="floor"><option value="DEMO-1">1</option><option value="DEMO-2">2</option></select></label>
+<p>Try <code>102</code>, <code>A</code>, or <code>restroom</code> on floor 1, then select a room. Change floors to see the list update. Drag a corner to resize the panel.</p>
+<p id="position" role="status">No room selected.</p></main>
+<script>
+const sample={
+ "DEMO-1":[["101C","Corridor serving room 102"],["102A","Single-use restroom"],["102B","Reading room"],["102C","Commons"],["105AA","Workshop near room 102"]],
+ "DEMO-2":[["204","Study room"],["201","East hallway"],["202","Workshop"]]
+};
+const whereFloor=q=>Object.keys(sample).find(k=>(q.where||"").includes(k))??document.querySelector("#floor").value;
+const find=(floor,ids)=>sample[floor].map(([NAME,DESC],i)=>({attributes:{NAME,DESC},geometry:{extent:{clone:()=>({expand:()=>NAME})}}})).filter((f,i)=>!ids||ids.includes(i));
+const layer={title:"Units",fields:[{name:"NAME"},{name:"DESC"}],floorInfo:{floorField:"LEVEL_ID"},createQuery:()=>({where:"1=1"}),queryObjectIds:async q=>sample[whereFloor(q)].map((_,i)=>i),queryFeatures:async q=>({features:find(whereFloor(q),q.objectIds)})};
+const view={get floors(){return [document.querySelector("#floor").value];},map:{allLayers:[layer]},extent:{clone:()=>({})},goTo:async name=>{document.querySelector("#position").textContent="Map jump requested: "+name;},whenLayerView:async()=>({createQuery:()=>({where:"1=1"}),queryFeatures:layer.queryFeatures})};
+globalThis.require=()=>({views:{getItemAt:()=>view}});
+</script>
+<script src="../extension/core.js"></script><script src="../extension/panel.js"></script>

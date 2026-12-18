@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Room Navigator",
+  "version": "0.1.1",
+  "description": "Navigate rooms in the current ArcGIS map without placing or editing doors.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Toggle Room Navigator"
+  }
+}
